@@ -1,0 +1,8 @@
+<section class="ticket-live-status" data-ticket-status-url="{{ url_for('api.passenger_ticket_status', ticket_id=ticket.id) }}" data-bus-location-url="{{ url_for('api.bus_location_status', bus_number=ticket.bus.bus_number) }}" aria-label="Live bus tracking and ticket validity">
+  <div class="ticket-tracking-heading">
+    <h3 class="h6 mb-0">Live bus GPS</h3>
+    <span class="gps-state-pill" data-gps-state="waiting"><span class="gps-state-light" aria-hidden="true"></span><span class="gps-state-label">Waiting for GPS</span></span>
+  </div>
+  <p class="ticket-location-message mb-1" aria-live="polite">Waiting for the latest bus location…</p>
+  <p class="ticket-expiry-message small mb-0" aria-live="polite">Ticket expiry starts when the bus is confirmed at your destination.</p>
+</section>

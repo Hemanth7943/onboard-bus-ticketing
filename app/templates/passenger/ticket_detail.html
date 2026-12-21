@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Ticket {{ ticket.ticket_number }} | {{ project_name }}{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <article class="transit-ticket mx-auto" style="max-width:560px" aria-label="Digital bus ticket">
+    <header class="ticket-heading"><div><div class="ticket-kannada">ಡಿಜಿಟಲ್ ಬಸ್ ಟಿಕೆಟ್</div><h1 class="h4 mb-0">DIGITAL BUS TICKET</h1></div><span class="ticket-status {{ 'valid' if ticket_status == 'VALID' else 'expired' }} {{ 'text-bg-success' if ticket_status == 'VALID' else 'text-bg-danger' }}">{{ ticket_status }}</span></header>
+    <div class="ticket-bus"><span>BUS · ಬಸ್</span><strong>{{ ticket.bus.bus_number }}</strong><span>College prototype · Demonstration only</span></div>
+    <dl class="ticket-details">
+      <div><dt>Ticket ID · ಟಿಕೆಟ್ ಸಂಖ್ಯೆ</dt><dd>{{ ticket.ticket_number }}</dd></div>
+      <div><dt>Boarding · ಹತ್ತುವ ನಿಲ್ದಾಣ</dt><dd>{{ ticket.source_stop.stop_name }}</dd></div>
+      <div><dt>Destination · ಇಳಿಯುವ ನಿಲ್ದಾಣ</dt><dd>{{ ticket.destination_stop.stop_name }}</dd></div>
+      <div><dt>Fare · ಪ್ರಯಾಣ ದರ</dt><dd>₹{{ '%.2f'|format(ticket.fare_amount_paise / 100) }} <small>sample/demo fare</small></dd></div>
+      <div><dt>Payment status · ಪಾವತಿ ಸ್ಥಿತಿ</dt><dd>{% if payment.checkout_mode == 'simulated' %}PAID · SIMULATED{% else %}PAID · VERIFIED{% endif %}</dd></div>
+      <div><dt>Booking time · ಬುಕ್ಕಿಂಗ್ ಸಮಯ</dt><dd>{{ issued_local.strftime('%d %b %Y, %I:%M %p') }} IST</dd></div>
+      <div><dt>Booking reference</dt><dd>{{ payment.payment_reference }}</dd></div>
+    </dl>
+    {% include "passenger/_ticket_live_status.html" %}
+    <div class="ticket-qr"><div id="ticket-qr" aria-label="Ticket verification QR code"></div><strong>Show QR to conductor</strong><span>ಕಂಡಕ್ಟರ್‌ಗೆ QR ತೋರಿಸಿ</span></div>
+    <footer class="ticket-footer">Student project prototype · Not an official BMTC ticket</footer>
+  </article>
+  <p class="text-center mt-3"><a href="{{ url_for('passenger.tickets') }}">Back to ticket history · ಟಿಕೆಟ್ ಇತಿಹಾಸಕ್ಕೆ ಹಿಂತಿರುಗಿ</a></p>
+</div>
+{% endblock %}
+{% block extra_js %}<script src="{{ url_for('static', filename='js/ticket-tracking.js') }}" defer></script><script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script><script>
+new QRCode(document.getElementById('ticket-qr'), {text: {{ ticket.qr_code_payload|tojson }}, width: 176, height: 176, correctLevel: QRCode.CorrectLevel.H});
+</script>{% endblock %}

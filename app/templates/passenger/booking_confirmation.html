@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Booking {{ payment.payment_reference }} | {{ project_name }}{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <h1 class="h3">Booking confirmation · ಬುಕ್ಕಿಂಗ್ ದೃಢೀಕರಣ</h1>
+  <p>Reference: <strong>{{ payment.payment_reference }}</strong> · {{ tickets|length }} passenger ticket(s) · Total ₹{{ '%.2f'|format(payment.amount_paise / 100) }}</p>
+  {% if payment.checkout_mode == 'simulated' %}<p class="alert alert-warning">SIMULATED PAYMENT · No money was collected.</p>{% else %}<p class="alert alert-success">Payment verified by Razorpay TEST MODE.</p>{% endif %}
+  <div class="ticket-list">{% for ticket in tickets %}{% set status=ticket_status(ticket) %}
+  <article class="transit-ticket mx-auto mb-4" style="max-width:560px">
+    <header class="ticket-heading"><div><div class="ticket-kannada">ಡಿಜಿಟಲ್ ಬಸ್ ಟಿಕೆಟ್</div><h2 class="h5 mb-0">DIGITAL BUS TICKET</h2></div><span class="ticket-status {{ 'valid' if status == 'VALID' else 'expired' }} {{ 'text-bg-success' if status == 'VALID' else 'text-bg-danger' }}">{{ status }}</span></header>
+    <div class="ticket-bus"><span>BUS · ಬಸ್</span><strong>{{ ticket.bus.bus_number }}</strong><span>College prototype · Demo only</span></div>
+    <dl class="ticket-details">
+      <div><dt>Ticket ID · ಟಿಕೆಟ್ ಸಂಖ್ಯೆ</dt><dd>{{ ticket.ticket_number }}</dd></div>
+      <div><dt>Boarding · ಹತ್ತುವ ನಿಲ್ದಾಣ</dt><dd>{{ ticket.source_stop.stop_name }}</dd></div>
+      <div><dt>Destination · ಇಳಿಯುವ ನಿಲ್ದಾಣ</dt><dd>{{ ticket.destination_stop.stop_name }}</dd></div>
+      <div><dt>Fare · ಪ್ರಯಾಣ ದರ</dt><dd>₹{{ '%.2f'|format(ticket.fare_amount_paise / 100) }} <small>sample/demo fare</small></dd></div>
+      <div><dt>Payment status · ಪಾವತಿ ಸ್ಥಿತಿ</dt><dd>{% if payment.checkout_mode == 'simulated' %}PAID · SIMULATED{% else %}PAID · VERIFIED{% endif %}</dd></div>
+      <div><dt>Booking time · ಬುಕ್ಕಿಂಗ್ ಸಮಯ</dt><dd>{{ ticket.issued_at.strftime('%d %b %Y, %I:%M %p') }}</dd></div>
+    </dl>
+    {% include "passenger/_ticket_live_status.html" %}
+    <div class="ticket-qr"><div id="ticket-qr-{{ ticket.id }}" data-payload="{{ ticket.qr_code_payload }}"></div><strong>Show QR to conductor</strong><span>ಕಂಡಕ್ಟರ್‌ಗೆ QR ತೋರಿಸಿ</span></div>
+    <footer class="ticket-footer">Student project prototype · Not an official BMTC ticket</footer>
+  </article>{% endfor %}</div>
+  <p><a href="{{ url_for('passenger.tickets') }}">View ticket history · ಟಿಕೆಟ್ ಇತಿಹಾಸ</a></p>
+</div>
+{% endblock %}
+{% block extra_js %}<script src="{{ url_for('static', filename='js/ticket-tracking.js') }}" defer></script><script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script><script>
+document.querySelectorAll('[id^="ticket-qr-"]').forEach((el) => new QRCode(el, {text: el.dataset.payload, width: 176, height: 176, correctLevel: QRCode.CorrectLevel.H}));
+</script>{% endblock %}

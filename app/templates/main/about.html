@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}About | {{ project_name }}{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <!-- Academic Prototype Badge -->
+            <div class="d-flex align-items-center gap-2 mb-2">
+                <span class="badge bg-danger text-uppercase px-3 py-1">Academic Prototype</span>
+                <span class="badge bg-primary text-uppercase px-3 py-1">Phase 9 · College Prototype</span>
+            </div>
+
+            <h1 class="fw-bold mb-3">About the Project</h1>
+            <p class="lead text-muted">
+                The <strong>On-Board Digital Bus Ticketing System</strong> is a college prototype for demonstrating digital ticketing workflows. Its sample data is modeled around BMTC <strong>Route 401M</strong>; it has no official BMTC integration or approval.
+            </p>
+
+            <hr class="my-4">
+
+            <h4 class="fw-bold text-primary mb-3"><i class="bi bi-bullseye me-2"></i>Prototype Objectives</h4>
+            <div class="card mb-4 border-0 shadow-sm bg-light">
+                <div class="card-body">
+                    <ul class="mb-0">
+                        <li class="mb-2">Demonstrate seamless on-bus digital ticket issuance via dynamic QR codes, RFID smart cards, and UPI payments.</li>
+                        <li class="mb-2">Simulate real-world stage-based BMTC fare calculation across the Yeshwantpur &harr; Kengeri transit corridor.</li>
+                        <li class="mb-2">Separate conductor handheld terminal operations from administrative and passenger reporting portals.</li>
+                        <li class="mb-0">Provide verifiable database persistence with MySQL 8 and SQLAlchemy ORM.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h4 class="fw-bold text-primary mb-3"><i class="bi bi-diagram-3-fill me-2"></i>Prototype Architecture</h4>
+            <div class="table-responsive mb-4">
+                <table class="table table-bordered bg-white shadow-sm">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Layer</th>
+                            <th>Implementation</th>
+                            <th>Responsibility</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Model</strong></td>
+                            <td>SQLAlchemy ORM (MySQL 8)</td>
+                            <td>Data persistence, schemas (buses, routes, stages, users), migrations</td>
+                        </tr>
+                        <tr>
+                            <td><strong>View</strong></td>
+                            <td>Jinja2 + Bootstrap 5</td>
+                            <td>Responsive user interfaces, accessibility, mobile-friendly conductor screens</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Controller</strong></td>
+                            <td>Flask Blueprints</td>
+                            <td>Route definitions, request validation, authentication, and HTTP dispatching</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Service</strong></td>
+                            <td>Pure Python Services</td>
+                            <td>Business logic (fares, stages, system health) isolated from controllers</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="alert alert-secondary text-center">
+                <i class="bi bi-mortarboard-fill me-1 text-primary"></i>
+                Presented as part of the Digital Mobility & Smart Cities Capstone Demonstration.
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

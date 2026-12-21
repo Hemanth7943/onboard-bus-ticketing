@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}User Management | {{ project_name }}{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+            <h2 class="fw-bold mb-0">User Accounts Management</h2>
+            <p class="text-muted small mb-0">Overview of registered transit commuters, conductors, and administrators</p>
+        </div>
+        <a href="{{ url_for('admin.dashboard') }}" class="btn btn-outline-secondary btn-sm">&larr; Back to Dashboard</a>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light small">
+                        <tr>
+                            <th class="ps-3">ID</th>
+                            <th>Name</th>
+                            <th>Mobile Number</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Language</th>
+                            <th>Status</th>
+                            <th>Registered On</th>
+                            <th class="text-end pe-3">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for u in users %}
+                        <tr>
+                            <td class="ps-3 text-muted">#{{ u.id }}</td>
+                            <td class="fw-semibold">{{ u.full_name }}</td>
+                            <td>+91 {{ u.mobile_number or u.username }}</td>
+                            <td>{{ u.email or 'N/A' }}</td>
+                            <td>
+                                <span class="badge bg-{{ 'danger' if u.role == 'admin' else ('info' if u.role == 'conductor' else 'secondary') }}">
+                                    {{ u.role }}
+                                </span>
+                            </td>
+                            <td>{{ u.preferred_language|upper }}</td>
+                            <td>
+                                <span class="badge bg-{{ 'success' if u.is_active else 'secondary' }}">
+                                    {{ 'Active' if u.is_active else 'Inactive' }}
+                                </span>
+                            </td>
+                            <td class="small text-muted">{{ u.created_at.strftime('%d-%m-%Y') if u.created_at else 'N/A' }}</td>
+                            <td class="text-end pe-3">
+                                <a href="{{ url_for('passenger.view_user_profile', user_id=u.id) }}" class="btn btn-outline-primary btn-sm py-0">View Profile</a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

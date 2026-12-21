@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+
+{% block title %}Administrator Control Center | {{ project_name }}{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+
+    <!-- Admin Header Banner -->
+    <div class="card shadow-sm border-0 bg-dark text-white mb-4 rounded-3 p-4">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <div class="d-flex align-items-center gap-2 mb-2">
+                    <span class="badge bg-danger px-3 py-1 fw-bold text-uppercase">Admin Portal</span>
+                    <span class="badge bg-secondary px-2 py-1 small">Role: System Administrator</span>
+                </div>
+                <h2 class="fw-bold mb-1">Transit Operations Center</h2>
+                <p class="text-white-50 small mb-0">
+                    Administrator: {{ current_user.full_name }} &bull; Prototype monitoring &bull; User Accounts &bull; Demo fleet metrics
+                </p>
+            </div>
+            <div class="col-md-4 text-md-end mt-3 mt-md-0">
+                <a href="{{ url_for('admin.user_management') }}" class="btn btn-warning text-dark fw-bold btn-sm me-2">
+                    <i class="bi bi-people-fill me-1"></i> Manage Users
+                </a>
+                <a href="{{ url_for('admin.fare_configuration') }}" class="btn btn-info text-dark fw-bold btn-sm me-2">
+                    <i class="bi bi-cash-coin me-1"></i> Demo Fares
+                </a>
+                <a href="{{ url_for('admin.bus_location') }}" class="btn btn-success text-white fw-bold btn-sm me-2">
+                    <i class="bi bi-geo-alt me-1"></i> Bus Movement
+                </a>
+                <a href="{{ url_for('admin.bus_management') }}" class="btn btn-outline-light btn-sm me-2">Manage bus / QR</a>
+                <a href="{{ url_for('admin.route_management') }}" class="btn btn-outline-light btn-sm me-2">Routes & stops</a>
+                <a href="{{ url_for('admin.ticket_records') }}" class="btn btn-outline-light btn-sm me-2">Tickets</a>
+                <a href="{{ url_for('admin.payment_records') }}" class="btn btn-outline-light btn-sm">Payments</a>
+                <a href="{{ url_for('api.health_check') }}" target="_blank" class="btn btn-outline-light btn-sm">
+                    <i class="bi bi-activity me-1"></i> API Health
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Metrics Cards -->
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-xl-5 g-3 mb-4">
+        <div class="col">
+            <div class="card shadow-sm border-0 border-top border-primary border-4 p-3 text-center">
+                <div class="text-muted small text-uppercase fw-semibold">Total Accounts</div>
+                <div class="display-6 fw-bold text-primary">{{ stats.total_users }}</div>
+                <div class="small text-muted">{{ stats.total_passengers }} Passengers</div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="card shadow-sm border-0 border-top border-success border-4 p-3 text-center">
+                <div class="text-muted small text-uppercase fw-semibold">Transit Routes</div>
+                <div class="display-6 fw-bold text-success">{{ stats.total_routes }}</div>
+                    <div class="small text-muted">Demo route active</div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="card shadow-sm border-0 border-top border-warning border-4 p-3 text-center">
+                <div class="text-muted small text-uppercase fw-semibold">Fleet Assets</div>
+                <div class="display-6 fw-bold text-warning">{{ stats.total_buses }}</div>
+                <div class="small text-muted">{{ demo_bus.registration_number if demo_bus else 'KA-01-F-4010' }}</div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="card shadow-sm border-0 border-top border-info border-4 p-3 text-center">
+                <div class="text-muted small text-uppercase fw-semibold">Tickets Issued</div>
+                <div class="display-6 fw-bold text-info">{{ stats.total_tickets }}</div>
+                <div class="small text-muted">QR & Cashless Transactions</div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="card shadow-sm border-0 border-top border-primary border-4 p-3 text-center h-100">
+                <div class="text-muted small text-uppercase fw-semibold">Payments</div>
+                <div class="display-6 fw-bold text-primary">{{ stats.total_payments }}</div>
+                <div class="small text-muted">{{ stats.paid_payments }} paid</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-header bg-white py-3"><h5 class="mb-0 fw-bold">Configured demo buses and routes</h5></div>
+        <div class="table-responsive"><table class="table table-hover align-middle mb-0"><thead class="table-light"><tr><th>Bus / route</th><th>Assigned route</th><th>Demo registration</th><th>Status</th><th class="text-end">Actions</th></tr></thead><tbody>
+        {% for bus in buses %}<tr><td class="fw-semibold">{{ bus.bus_number }}</td><td>{{ bus.current_route.route_name if bus.current_route else 'Not assigned' }}</td><td>{{ bus.registration_number }}</td><td>{{ bus.status|replace('_',' ')|title }}</td><td class="text-end"><a class="btn btn-sm btn-outline-primary" href="{{ url_for('admin.bus_management', bus_number=bus.bus_number) }}">Manage</a> <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('admin.generate_bus_qr', bus_number=bus.bus_number) }}">Print QR</a></td></tr>{% else %}<tr><td colspan="5" class="text-muted text-center py-3">No buses configured.</td></tr>{% endfor %}
+        </tbody></table></div>
+        <div class="card-footer small text-muted">Entries labelled DEMO are synthetic application records, not BMTC fleet registrations.</div>
+    </div>
+
+    <!-- Recent Users Table -->
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+            <h5 class="mb-0 fw-bold"><i class="bi bi-person-lines-fill text-primary me-2"></i>Recently Registered Users</h5>
+            <a href="{{ url_for('admin.user_management') }}" class="btn btn-outline-primary btn-sm">View All Users</a>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light small">
+                        <tr>
+                            <th class="ps-3">Full Name</th>
+                            <th>Mobile / Username</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Status</th>
+                            <th class="text-end pe-3">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for u in recent_users %}
+                        <tr>
+                            <td class="ps-3 fw-semibold">{{ u.full_name }}</td>
+                            <td>+91 {{ u.mobile_number or u.username }}</td>
+                            <td>{{ u.email or 'None' }}</td>
+                            <td>
+                                <span class="badge bg-{{ 'danger' if u.role == 'admin' else ('info' if u.role == 'conductor' else 'secondary') }}">
+                                    {{ u.role }}
+                                </span>
+                            </td>
+                            <td>
+                                <span class="badge bg-{{ 'success' if u.is_active else 'secondary' }}">
+                                    {{ 'Active' if u.is_active else 'Disabled' }}
+                                </span>
+                            </td>
+                            <td class="text-end pe-3">
+                                <a href="{{ url_for('passenger.view_user_profile', user_id=u.id) }}" class="btn btn-outline-secondary btn-sm py-0">View</a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

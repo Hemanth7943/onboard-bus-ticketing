@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Board a Bus{% endblock %}
+{% block content %}
+<div class="container py-5" id="boarding-app" data-token="{{ request.args.get('token', '') }}" data-login-url="{{ url_for('auth.login', next=url_for('main.passenger_boarding')) }}" data-register-url="{{ url_for('auth.register', next=url_for('main.passenger_boarding')) }}">
+  <div class="row justify-content-center"><div class="col-lg-8">
+    <h1 class="fw-bold">Choose your bus and journey</h1>
+    <p class="text-muted">Scan a bus QR code or select a registered bus manually.</p>
+    <div class="alert alert-warning">Any fare shown is a sample/demo fare for illustration and has not been verified as an official transit fare.</div>
+    <div id="boarding-error" class="alert alert-danger d-none" role="alert"></div>
+    <div class="card shadow-sm mb-4"><div class="card-body">
+      <div class="d-flex gap-2 mb-3"><button id="start-scan" class="btn btn-primary">Scan bus QR</button><button id="stop-scan" class="btn btn-outline-secondary d-none">Stop camera</button></div>
+      <div id="reader" class="mb-3"></div><p id="scan-status" class="small text-muted" aria-live="polite"></p>
+      <hr><label class="form-label" for="manual-bus">Manual bus selection</label>
+      <div class="input-group"><select id="manual-bus" class="form-select"><option value="">Choose an active bus</option></select><button id="select-bus" class="btn btn-outline-primary">Use bus</button></div>
+    </div></div>
+    <section id="journey" class="card shadow-sm d-none"><div class="card-body">
+      <h2 id="bus-heading" class="h4"></h2><p id="route-heading" class="text-muted"></p><h3 class="h6">Stops in route order</h3><ol id="stops-list" class="mb-4"></ol>
+      <div class="row g-3"><div class="col-md-5"><label for="source-stop" class="form-label">Boarding stop · ಹತ್ತುವ ನಿಲ್ದಾಣ</label><select id="source-stop" class="form-select"></select></div><div class="col-md-5"><label for="destination-stop" class="form-label">Destination · ಇಳಿಯುವ ನಿಲ್ದಾಣ</label><select id="destination-stop" class="form-select"></select></div><div class="col-md-2"><label for="passenger-count" class="form-label">Passengers</label><input id="passenger-count" class="form-control" type="number" min="1" max="{{ config.get('MAX_PASSENGERS_PER_BOOKING', 6) }}" value="1" inputmode="numeric" required><small class="form-text">Max {{ config.get('MAX_PASSENGERS_PER_BOOKING', 6) }}</small></div></div>
+      <button id="validate-journey" class="btn btn-success mt-3">Continue</button><span id="journey-status" class="ms-3" aria-live="polite"></span>
+      <section id="fare-review" class="alert alert-info mt-4 d-none" aria-live="polite">
+        <h3 class="h5">Journey and sample fare</h3>
+        <dl class="row mb-2"><dt class="col-sm-3">Route · ಮಾರ್ಗ</dt><dd class="col-sm-9" id="quote-route"></dd><dt class="col-sm-3">Boarding · ಹತ್ತುವ ಸ್ಥಳ</dt><dd class="col-sm-9" id="quote-source"></dd><dt class="col-sm-3">Destination · ಗಮ್ಯಸ್ಥಾನ</dt><dd class="col-sm-9" id="quote-destination"></dd><dt class="col-sm-3">Passengers</dt><dd class="col-sm-9" id="quote-count"></dd><dt class="col-sm-3">Fare per passenger</dt><dd class="col-sm-9" id="quote-person-fare"></dd><dt class="col-sm-3">Total fare</dt><dd class="col-sm-9 fw-bold fs-5" id="quote-amount"></dd></dl>
+        <p class="small fw-semibold mb-0" id="quote-label"></p>
+        <button id="create-payment" type="button" class="btn btn-primary mt-3">Proceed to payment</button>
+      </section>
+      <section id="payment-result" class="alert alert-secondary mt-3 d-none" aria-live="polite">
+        <p id="payment-message" class="mb-2"></p>
+        <div id="payment-methods" class="d-none">
+          <fieldset class="mb-3"><legend class="h6">Choose a payment method</legend>
+            <div class="payment-method-grid">
+              <label class="payment-method-option"><input type="radio" name="demo-payment-method" value="upi" checked><span><i class="bi bi-qr-code"></i><strong>UPI</strong><small>Demo checkout</small></span></label>
+              <label class="payment-method-option"><input type="radio" name="demo-payment-method" value="smart_card"><span><i class="bi bi-credit-card"></i><strong>Card</strong><small>Demo checkout</small></span></label>
+              <label class="payment-method-option"><input type="radio" name="demo-payment-method" value="qr_wallet"><span><i class="bi bi-wallet2"></i><strong>Wallet</strong><small>Demo checkout</small></span></label>
+            </div>
+          </fieldset>
+          <p class="small fw-semibold">Demo only — no money is collected. Confirming marks this sample payment as paid and creates your digital ticket.</p>
+          <button id="confirm-demo-payment" type="button" class="btn btn-success">Pay and generate ticket</button>
+        </div>
+        <div id="simulation-actions" class="d-none">
+          <p class="fw-bold text-danger">SIMULATED PAYMENT — no money will be collected.</p>
+          <button type="button" class="btn btn-success me-2" data-outcome="success">Simulate success</button>
+          <button type="button" class="btn btn-outline-danger me-2" data-outcome="failure">Simulate failure</button>
+          <button type="button" class="btn btn-outline-secondary" data-outcome="cancel">Simulate cancellation</button>
+        </div>
+      </section>
+    </div></section>
+  </div></div>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js" defer></script>
+<script src="{{ url_for('static', filename='js/boarding.js') }}" defer></script>
+{% endblock %}

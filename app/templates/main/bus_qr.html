@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Printable QR for {{ bus.bus_number }}{% endblock %}
+{% block content %}
+<div class="container py-5 text-center">
+  <div class="card mx-auto p-4 shadow-sm" style="max-width: 520px">
+    <p class="text-uppercase text-muted fw-bold mb-1">College Prototype · Demonstration Bus</p>
+    <h1 class="display-4 fw-bold">{{ bus.bus_number }}</h1>
+    <p class="text-muted">Scan to view the configured route and choose your journey</p>
+    <div id="bus-qr" class="mx-auto my-3" aria-label="Bus QR code"></div>
+    <p class="small text-muted">Registration {{ bus.registration_number }} · Not an official BMTC-issued QR</p>
+    <button class="btn btn-primary d-print-none" onclick="window.print()">Print bus QR</button>
+  </div>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const render = () => { if (window.QRCode) new QRCode(document.getElementById('bus-qr'), {text: {{ boarding_url|tojson }}, width: 280, height: 280, correctLevel: QRCode.CorrectLevel.M}); else setTimeout(render, 100); };
+  render();
+});
+</script>
+<style>@media print { header, footer, .prototype-banner, .d-print-none { display:none !important } body {background:white !important} }</style>
+{% endblock %}

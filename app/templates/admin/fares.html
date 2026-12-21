@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Configure Sample Fares{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div><h1 class="h2 fw-bold">Demonstration fare configuration</h1><p class="text-muted mb-0">Set cumulative sample fares from each route origin. Values are stored in paise.</p></div>
+    <a class="btn btn-outline-secondary" href="{{ url_for('admin.dashboard') }}">Back to dashboard</a>
+  </div>
+  <div class="alert alert-warning">These are sample/demo fares only. They are not verified BMTC fares.</div>
+  {% for route in routes %}
+  <form method="post" class="card shadow-sm mb-4">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="route_id" value="{{ route.id }}">
+    <div class="card-header fw-bold">{{ route.route_code }} · {{ route.route_name }}</div>
+    <div class="table-responsive"><table class="table align-middle mb-0">
+      <thead><tr><th>Order</th><th>Stop</th><th>Cumulative sample fare from origin (₹)</th></tr></thead>
+      <tbody>{% for rs in route.route_stops %}
+        <tr><td>{{ rs.stop_sequence }}</td><td>{{ rs.stop.stop_name }}</td><td><input class="form-control" type="number" min="0" step="0.01" required name="fare_{{ rs.id }}" value="{{ '%.2f'|format((rs.fare_from_origin_paise or 0) / 100) }}" aria-label="Cumulative fare at {{ rs.stop.stop_name }}"></td></tr>
+      {% else %}<tr><td colspan="3" class="text-muted">No stops are configured for this route.</td></tr>{% endfor %}</tbody>
+    </table></div>
+    <div class="card-footer text-end"><button class="btn btn-primary" type="submit">Save demo fares</button></div>
+  </form>
+  {% else %}<p class="text-muted">No routes configured.</p>{% endfor %}
+</div>
+{% endblock %}

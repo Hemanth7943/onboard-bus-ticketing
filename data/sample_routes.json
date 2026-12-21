@@ -1,0 +1,57 @@
+{
+  "data_note": "Illustrative college-project routes and stop sequences. Route endpoints are drawn from publicly listed BMTC route labels; intermediate stops, distances, and fares below are invented demo values and are not verified operational data.",
+  "routes": [
+    {
+      "route": {"route_code": "500-D", "route_name": "Sample Route 500-D", "origin": "Hebbala Bridge", "destination": "Central Silk Board", "total_distance_km": 24.0, "is_active": true},
+      "bus": {"registration_number": "DEMO-ROUTE-500-D", "fleet_code": "SAMPLE-500-D", "depot": "Sample depot", "bus_model": "Demonstration service", "seating_capacity": 42, "standing_capacity": 20, "status": "active"},
+      "stops": [
+        {"sequence": 1, "stop_code": "SMP-500D-01", "stop_name": "Hebbala Bridge", "distance_from_origin_km": 0.0, "stage_fare": 0.0},
+        {"sequence": 2, "stop_code": "SMP-500D-02", "stop_name": "Manyata Tech Park", "distance_from_origin_km": 5.0, "stage_fare": 6.0},
+        {"sequence": 3, "stop_code": "SMP-500D-03", "stop_name": "Nagawara", "distance_from_origin_km": 9.0, "stage_fare": 10.0},
+        {"sequence": 4, "stop_code": "SMP-500D-04", "stop_name": "Marathahalli Bridge", "distance_from_origin_km": 17.0, "stage_fare": 16.0},
+        {"sequence": 5, "stop_code": "SMP-500D-05", "stop_name": "Central Silk Board", "distance_from_origin_km": 24.0, "stage_fare": 22.0}
+      ]
+    },
+    {
+      "route": {"route_code": "600-F", "route_name": "Sample Route 600-F", "origin": "Banashankari Bus Station", "destination": "Attibele Bus Stand", "total_distance_km": 31.0, "is_active": true},
+      "bus": {"registration_number": "DEMO-ROUTE-600-F", "fleet_code": "SAMPLE-600-F", "depot": "Sample depot", "bus_model": "Demonstration service", "seating_capacity": 42, "standing_capacity": 20, "status": "active"},
+      "stops": [
+        {"sequence": 1, "stop_code": "SMP-600F-01", "stop_name": "Banashankari Bus Station", "distance_from_origin_km": 0.0, "stage_fare": 0.0},
+        {"sequence": 2, "stop_code": "SMP-600F-02", "stop_name": "JP Nagar", "distance_from_origin_km": 5.0, "stage_fare": 6.0},
+        {"sequence": 3, "stop_code": "SMP-600F-03", "stop_name": "Jayanagar 4th Block", "distance_from_origin_km": 9.0, "stage_fare": 10.0},
+        {"sequence": 4, "stop_code": "SMP-600F-04", "stop_name": "Electronic City", "distance_from_origin_km": 23.0, "stage_fare": 18.0},
+        {"sequence": 5, "stop_code": "SMP-600F-05", "stop_name": "Attibele Bus Stand", "distance_from_origin_km": 31.0, "stage_fare": 24.0}
+      ]
+    },
+    {
+      "route": {"route_code": "410-FA", "route_name": "Sample Route 410-FA", "origin": "Banashankari Bus Station", "destination": "Yeshwantapura Bus Station", "total_distance_km": 22.0, "is_active": true},
+      "bus": {"registration_number": "DEMO-ROUTE-410-FA", "fleet_code": "SAMPLE-410-FA", "depot": "Sample depot", "bus_model": "Demonstration service", "seating_capacity": 42, "standing_capacity": 20, "status": "active"},
+      "stops": [
+        {"sequence": 1, "stop_code": "SMP-410FA-01", "stop_name": "Banashankari Bus Station", "distance_from_origin_km": 0.0, "stage_fare": 0.0},
+        {"sequence": 2, "stop_code": "SMP-410FA-02", "stop_name": "Vijayanagar", "distance_from_origin_km": 8.0, "stage_fare": 7.0},
+        {"sequence": 3, "stop_code": "SMP-410FA-03", "stop_name": "Mysore Road", "distance_from_origin_km": 14.0, "stage_fare": 12.0},
+        {"sequence": 4, "stop_code": "SMP-410FA-04", "stop_name": "Yeshwantapura Bus Station", "distance_from_origin_km": 22.0, "stage_fare": 18.0}
+      ]
+    },
+    {
+      "route": {"route_code": "378", "route_name": "Sample Route 378", "origin": "Electronic City", "destination": "Kengeri Bus Station", "total_distance_km": 29.0, "is_active": true},
+      "bus": {"registration_number": "DEMO-ROUTE-378", "fleet_code": "SAMPLE-378", "depot": "Sample depot", "bus_model": "Demonstration service", "seating_capacity": 42, "standing_capacity": 20, "status": "active"},
+      "stops": [
+        {"sequence": 1, "stop_code": "SMP-378-01", "stop_name": "Electronic City", "distance_from_origin_km": 0.0, "stage_fare": 0.0},
+        {"sequence": 2, "stop_code": "SMP-378-02", "stop_name": "Silk Board", "distance_from_origin_km": 9.0, "stage_fare": 8.0},
+        {"sequence": 3, "stop_code": "SMP-378-03", "stop_name": "Vijayanagar", "distance_from_origin_km": 21.0, "stage_fare": 16.0},
+        {"sequence": 4, "stop_code": "SMP-378-04", "stop_name": "Kengeri Bus Station", "distance_from_origin_km": 29.0, "stage_fare": 22.0}
+      ]
+    },
+    {
+      "route": {"route_code": "13", "route_name": "Sample Route 13", "origin": "Shivajinagara Bus Station", "destination": "Banashankari Bus Station", "total_distance_km": 12.0, "is_active": true},
+      "bus": {"registration_number": "DEMO-ROUTE-13", "fleet_code": "SAMPLE-13", "depot": "Sample depot", "bus_model": "Demonstration service", "seating_capacity": 42, "standing_capacity": 20, "status": "active"},
+      "stops": [
+        {"sequence": 1, "stop_code": "SMP-13-01", "stop_name": "Shivajinagara Bus Station", "distance_from_origin_km": 0.0, "stage_fare": 0.0},
+        {"sequence": 2, "stop_code": "SMP-13-02", "stop_name": "K.R. Market", "distance_from_origin_km": 4.0, "stage_fare": 6.0},
+        {"sequence": 3, "stop_code": "SMP-13-03", "stop_name": "Lalbagh", "distance_from_origin_km": 7.0, "stage_fare": 8.0},
+        {"sequence": 4, "stop_code": "SMP-13-04", "stop_name": "Banashankari Bus Station", "distance_from_origin_km": 12.0, "stage_fare": 12.0}
+      ]
+    }
+  ]
+}

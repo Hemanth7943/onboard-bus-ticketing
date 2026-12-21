@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+
+{% block title %}Register Passenger Account | {{ project_name }}{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card shadow-sm border-0 border-top border-success border-4 rounded-3">
+                <div class="card-body p-4 p-md-5">
+                    <div class="text-center mb-4">
+                        <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-1 mb-2 fw-semibold">
+                            <i class="bi bi-person-plus-fill me-1"></i>New Passenger
+                        </span>
+                        <h3 class="fw-bold mb-1">Create Passenger Profile</h3>
+                        <p class="text-muted small">Register for digital ticketing, express bus boarding, and QR ticket generation</p>
+                    </div>
+
+                    <form method="POST" action="{{ url_for('auth.register') }}" novalidate>
+                        {{ form.hidden_tag() }}
+
+                        <div class="row g-3 mb-3">
+                            <div class="col-12">
+                                <label for="full_name" class="form-label fw-semibold small">Full Name <span class="text-danger">*</span></label>
+                                {{ form.full_name(class="form-control" + (" is-invalid" if form.full_name.errors else ""), placeholder="e.g. Rahul Sharma", id="full_name") }}
+                                {% for error in form.full_name.errors %}
+                                    <div class="invalid-feedback d-block">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="mobile_number" class="form-label fw-semibold small">Mobile Number <span class="text-danger">*</span></label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light small">+91</span>
+                                    {{ form.mobile_number(class="form-control" + (" is-invalid" if form.mobile_number.errors else ""), placeholder="10-digit number", id="mobile_number") }}
+                                </div>
+                                <div class="form-text small">Used for ticket SMS and login.</div>
+                                {% for error in form.mobile_number.errors %}
+                                    <div class="invalid-feedback d-block">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="email" class="form-label fw-semibold small">Email Address <span class="text-muted">(Optional)</span></label>
+                                {{ form.email(class="form-control" + (" is-invalid" if form.email.errors else ""), placeholder="name@example.com", id="email") }}
+                                <div class="form-text small">For e-receipts and statements.</div>
+                                {% for error in form.email.errors %}
+                                    <div class="invalid-feedback d-block">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+                        </div>
+
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <label for="date_of_birth" class="form-label fw-semibold small">Date of Birth <span class="text-muted">(Optional)</span></label>
+                                {{ form.date_of_birth(class="form-control" + (" is-invalid" if form.date_of_birth.errors else ""), id="date_of_birth") }}
+                                {% for error in form.date_of_birth.errors %}
+                                    <div class="invalid-feedback d-block">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="gender" class="form-label fw-semibold small">Gender <span class="text-muted">(Optional)</span></label>
+                                {{ form.gender(class="form-select" + (" is-invalid" if form.gender.errors else ""), id="gender") }}
+                                {% for error in form.gender.errors %}
+                                    <div class="invalid-feedback d-block">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+                        </div>
+
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <label for="preferred_language" class="form-label fw-semibold small">Preferred Language</label>
+                                {{ form.preferred_language(class="form-select", id="preferred_language") }}
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="emergency_contact" class="form-label fw-semibold small">Emergency Contact <span class="text-muted">(Optional)</span></label>
+                                {{ form.emergency_contact(class="form-control" + (" is-invalid" if form.emergency_contact.errors else ""), placeholder="10-digit number", id="emergency_contact") }}
+                                {% for error in form.emergency_contact.errors %}
+                                    <div class="invalid-feedback d-block">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+                        </div>
+
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <label for="password" class="form-label fw-semibold small">Password (Min 8 chars) <span class="text-danger">*</span></label>
+                                {{ form.password(class="form-control" + (" is-invalid" if form.password.errors else ""), id="password") }}
+                                {% for error in form.password.errors %}
+                                    <div class="invalid-feedback d-block">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="confirm_password" class="form-label fw-semibold small">Confirm Password <span class="text-danger">*</span></label>
+                                {{ form.confirm_password(class="form-control" + (" is-invalid" if form.confirm_password.errors else ""), id="confirm_password") }}
+                                {% for error in form.confirm_password.errors %}
+                                    <div class="invalid-feedback d-block">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+                        </div>
+
+                        <div class="alert alert-light border small text-muted mb-4 p-2 d-flex align-items-center gap-2">
+                            <i class="bi bi-info-circle text-primary fs-5"></i>
+                            <div>Privacy Note: We never collect Aadhaar numbers or government identity cards. Your profile stores only travel preferences.</div>
+                        </div>
+
+                        <div class="d-grid gap-2 mb-3">
+                            {{ form.submit(class="btn btn-success fw-bold py-2") }}
+                        </div>
+
+                        <div class="text-center small border-top pt-3">
+                            <span class="text-muted">Already registered?</span>
+                            <a href="{{ url_for('auth.login') }}" class="fw-bold text-decoration-none ms-1">Sign In to Account</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

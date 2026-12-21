@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+
+{% block title %}Home | {{ project_name }} (BMTC 401M Prototype){% endblock %}
+
+{% block content %}
+<div class="container py-4">
+
+    <!-- Hero Header with Academic Prototype Badge -->
+    <div class="p-4 p-md-5 mb-4 rounded-3 text-white bmtc-hero-card shadow-sm">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <div class="d-flex align-items-center gap-2 mb-2">
+                    <span class="badge bg-danger text-uppercase px-3 py-1 fs-6">College Prototype</span>
+                    <span class="badge bg-light text-dark fw-bold px-3 py-1 fs-6">BMTC Route 401M</span>
+                </div>
+                <h1 class="display-5 fw-bold mb-2">On-Board Digital Bus Ticketing System</h1>
+                <p class="lead mb-3 text-white-50">
+                    A college prototype with configurable demonstration routes, buses, fares and ticketing workflows. No official BMTC integration or approval is claimed.
+                </p>
+                <div class="d-flex flex-wrap gap-2">
+                    <a href="{{ url_for('main.index', _anchor='routes') }}" class="btn btn-warning text-dark fw-bold btn-lg">
+                        <i class="bi bi-geo-alt-fill me-1"></i> Browse sample routes
+                    </a>
+                    <a href="{{ url_for('main.about') }}" class="btn btn-secondary btn-lg">
+                        <i class="bi bi-file-earmark-code me-1"></i> Architecture
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-4 text-center mt-4 mt-lg-0">
+                <div class="bus-board-graphic p-3 bg-white text-dark rounded-3 shadow">
+                    <div class="bmtc-route-board bg-primary text-white py-2 px-3 rounded mb-2 fw-bold text-center">
+                        <span class="fs-4">401M</span>
+                        <div class="small text-uppercase">&#x0CAF;&#x0CB6;&#x0CB5;&#x0C82;&#x0CA4;&#x0CAA;&#x0CC1;&#x0CB0; &harr; &#x0C95;&#x0CC6;&#x0C82;&#x0C97;&#x0CC7;&#x0CB0;&#x0CBF;</div>
+                    </div>
+                    <div class="small text-muted mb-2">
+                        <strong>Yeshwantpur TTMC &harr; Kengeri TTMC</strong>
+                    </div>
+                    <ul class="list-unstyled small text-start border-top pt-2 mb-0">
+                        <li><i class="bi bi-check-circle-fill text-success me-1"></i> <strong>Vehicle:</strong> {{ demo_bus.registration if demo_bus else 'KA-01-F-4010' }}</li>
+                        <li><i class="bi bi-check-circle-fill text-success me-1"></i> <strong>Capacity:</strong> {{ demo_bus.capacity if demo_bus else 42 }} Seats</li>
+                        <li><i class="bi bi-check-circle-fill text-success me-1"></i> <strong>Checkout:</strong> Clearly labelled simulated payment</li>
+                        <li><i class="bi bi-check-circle-fill text-success me-1"></i> <strong>Mode:</strong> College Pilot Prototype</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <section id="routes" class="mb-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+            <div><h2 class="h4 mb-1">Available demonstration routes</h2><p class="text-muted mb-0">Choose a route to view its ordered stops. Values marked sample are for the college demonstration.</p></div>
+            <a href="{{ url_for('main.passenger_boarding') }}" class="btn btn-primary">Book a ticket</a>
+        </div>
+        <div class="table-responsive border rounded">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light"><tr><th>Route</th><th>Origin</th><th>Destination</th><th>Stops</th><th>Bus service</th><th></th></tr></thead>
+                <tbody>
+                    {% for route in routes %}
+                    <tr>
+                        <td class="fw-semibold">{{ route.route_code }}</td><td>{{ route.origin }}</td><td>{{ route.destination }}</td>
+                        <td>{{ route.route_stops|length }}</td>
+                        <td>{% for bus in route.buses %}{{ bus.bus_number }}{% if not loop.last %}, {% endif %}{% else %}No demo bus assigned{% endfor %}</td>
+                        <td class="text-end"><a class="btn btn-sm btn-outline-primary" href="{{ url_for('main.route_view', route_code=route.route_code) }}">View route</a></td>
+                    </tr>
+                    {% else %}<tr><td colspan="6" class="text-center text-muted py-4">No routes configured.</td></tr>{% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <p class="small text-muted mt-2 mb-0">Routes 500-D, 600-F, 410-FA, 378 and 13 are illustrative examples. Their intermediate stops, distances and fares are demo values, not verified BMTC service details.</p>
+    </section>
+
+    <!-- Demo Route 401M overview -->
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+            <h5 class="mb-0 fw-bold text-dark d-flex align-items-center gap-2">
+                <i class="bi bi-signpost-2-fill text-primary"></i> Demo Route: {{ demo_bus_name }}
+            </h5>
+            <span class="badge bg-secondary">{{ total_stages_count }} Total Stages</span>
+        </div>
+        <div class="card-body">
+            <p class="text-muted small mb-3">
+                Sample stages configured for the original 401M demonstration route.
+            </p>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th scope="col" style="width: 80px;">Stage</th>
+                            <th scope="col">Stop Name</th>
+                            <th scope="col">Distance from Origin</th>
+                            <th scope="col">Base Fare</th>
+                            <th scope="col">Ticket Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for stage in stages %}
+                        <tr>
+                            <td><span class="badge bg-light text-dark border">#{{ stage.order or loop.index }}</span></td>
+                            <td class="fw-semibold">{{ stage.name }}</td>
+                            <td>{{ stage.distance_km }} km</td>
+                            <td><span class="text-success fw-bold">&#8377;{{ "%.2f"|format(stage.fare) }}</span></td>
+                            <td><span class="badge bg-success-subtle text-success border border-success-subtle"><i class="bi bi-qr-code me-1"></i>Digital QR Ready</span></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            <div class="mt-3 text-end">
+                <a href="{{ url_for('main.route_view') }}" class="btn btn-outline-primary btn-sm">
+                    View Complete Route Stages &rarr;
+                </a>
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

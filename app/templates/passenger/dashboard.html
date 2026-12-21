@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+
+{% block title %}Passenger Dashboard | {{ project_name }}{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+
+    <!-- Passenger Welcome Banner -->
+    <div class="card shadow-sm border-0 bmtc-hero-card text-white mb-4 rounded-3 p-4">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <div class="d-flex align-items-center gap-2 mb-2">
+                    <span class="badge bg-warning text-dark px-3 py-1 fw-bold">Verified Commuter</span>
+                    <span class="badge bg-light text-dark px-2 py-1 small">Role: Passenger</span>
+                </div>
+                <h2 class="fw-bold mb-1">Namaskara, {{ user.full_name }}!</h2>
+                <p class="text-white-50 small mb-0">
+                    <i class="bi bi-phone me-1"></i> Mobile: +91 {{ user.mobile_number or user.username }} &nbsp;|&nbsp;
+                    <i class="bi bi-envelope me-1"></i> Email: {{ user.email or 'Not configured' }} &nbsp;|&nbsp;
+                    <i class="bi bi-translate me-1"></i> Language: {{ user.preferred_language|upper }}
+                </p>
+            </div>
+            <div class="col-md-4 text-md-end mt-3 mt-md-0">
+                <a href="{{ url_for('passenger.profile') }}" class="btn btn-warning text-dark fw-bold btn-sm me-2">
+                    <i class="bi bi-person-gear me-1"></i> Edit Profile
+                </a>
+                <a href="{{ url_for('main.route_view') }}" class="btn btn-outline-light btn-sm">
+                    <i class="bi bi-map me-1"></i> Route 401M
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Stats & Actions -->
+    <div class="row g-4 mb-4">
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm border-0 border-start border-primary border-4">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <span class="text-muted small text-uppercase fw-bold">Active Corridor</span>
+                            <h4 class="fw-bold mb-0 text-primary">BMTC 401M</h4>
+                            <div class="small text-muted mt-1">Yeshwantpur &harr; Kengeri TTMC</div>
+                        </div>
+                        <div class="bus-icon-badge">
+                            <i class="bi bi-bus-front"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm border-0 border-start border-success border-4">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <span class="text-muted small text-uppercase fw-bold">Issued Tickets</span>
+                            <h4 class="fw-bold mb-0 text-success">{{ total_tickets_count }} Tickets</h4>
+                            <div class="small text-muted mt-1">Digital QR & Cashless</div>
+                        </div>
+                        <div class="bg-success-subtle text-success p-3 rounded-circle">
+                            <i class="bi bi-ticket-perforated-fill fs-4"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm border-0 border-start border-warning border-4">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <span class="text-muted small text-uppercase fw-bold">Payment Methods</span>
+                            <h4 class="fw-bold mb-0 text-dark">UPI & QR Ready</h4>
+                            <div class="small text-muted mt-1">Contactless validation</div>
+                        </div>
+                        <div class="bg-warning-subtle text-warning p-3 rounded-circle">
+                            <i class="bi bi-qr-code-scan fs-4"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="d-flex flex-wrap gap-2 mb-4">
+        <a href="{{ url_for('main.passenger_boarding') }}" class="btn btn-primary"><i class="bi bi-qr-code-scan me-1"></i> Start a journey</a>
+        <a href="{{ url_for('passenger.tickets') }}" class="btn btn-outline-primary"><i class="bi bi-ticket-perforated me-1"></i> Ticket history</a>
+    </div>
+
+    <section class="card shadow-sm border-0 mb-4" aria-labelledby="recent-tickets-heading">
+        <div class="card-header bg-white py-3 d-flex flex-wrap justify-content-between align-items-center gap-2"><h2 class="h5 mb-0 fw-bold" id="recent-tickets-heading">Recent paid tickets</h2><a class="btn btn-outline-primary btn-sm" href="{{ url_for('passenger.tickets') }}">View all tickets</a></div>
+        <div class="list-group list-group-flush">
+            {% for ticket in recent_tickets %}{% set status = ticket_status(ticket) %}
+            <a class="list-group-item list-group-item-action d-flex flex-wrap justify-content-between align-items-center gap-2" href="{{ url_for('passenger.ticket_detail', ticket_id=ticket.id) }}"><span><strong>{{ ticket.bus.bus_number }}</strong> · {{ ticket.source_stop.stop_name }} → {{ ticket.destination_stop.stop_name }}<small class="d-block text-muted">{{ ticket.ticket_number }}</small></span><span class="badge text-bg-{{ 'success' if status == 'VALID' else 'danger' }}">{{ status }}</span></a>
+            {% else %}<div class="p-3 text-muted">No paid tickets yet. Choose a bus and journey to begin.</div>{% endfor %}
+        </div>
+    </section>
+
+    <!-- Profile Overview Card -->
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+            <h5 class="mb-0 fw-bold"><i class="bi bi-person-badge text-primary me-2"></i>My Passenger Profile</h5>
+            <a href="{{ url_for('passenger.profile') }}" class="btn btn-outline-primary btn-sm">Manage Profile</a>
+        </div>
+        <div class="card-body">
+            <div class="row g-3">
+                <div class="col-sm-6 col-md-3">
+                    <div class="small text-muted">Full Name</div>
+                    <div class="fw-semibold">{{ user.full_name }}</div>
+                </div>
+                <div class="col-sm-6 col-md-3">
+                    <div class="small text-muted">Registered Mobile</div>
+                    <div class="fw-semibold">+91 {{ user.mobile_number or user.username }}</div>
+                </div>
+                <div class="col-sm-6 col-md-3">
+                    <div class="small text-muted">Email Address</div>
+                    <div class="fw-semibold">{{ user.email or 'Not configured' }}</div>
+                </div>
+                <div class="col-sm-6 col-md-3">
+                    <div class="small text-muted">Date of Birth</div>
+                    <div class="fw-semibold">{{ user.date_of_birth or 'Not specified' }}</div>
+                </div>
+                <div class="col-sm-6 col-md-3">
+                    <div class="small text-muted">Gender</div>
+                    <div class="fw-semibold text-capitalize">{{ user.gender or 'Not specified' }}</div>
+                </div>
+                <div class="col-sm-6 col-md-3">
+                    <div class="small text-muted">Preferred Language</div>
+                    <div class="fw-semibold">{{ user.preferred_language|upper }}</div>
+                </div>
+                <div class="col-sm-6 col-md-3">
+                    <div class="small text-muted">Emergency Contact</div>
+                    <div class="fw-semibold">{{ user.emergency_contact or 'None added' }}</div>
+                </div>
+                <div class="col-sm-6 col-md-3">
+                    <div class="small text-muted">Account Status</div>
+                    <div><span class="badge bg-success">Active Passenger</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

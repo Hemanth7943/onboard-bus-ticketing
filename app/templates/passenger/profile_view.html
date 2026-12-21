@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}Profile Details | {{ project_name }}{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+            <div class="card shadow-sm border-0 rounded-3">
+                <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0 fw-bold"><i class="bi bi-person-circle text-primary me-2"></i>Profile Record: {{ user.full_name }}</h5>
+                    <span class="badge bg-secondary text-uppercase">{{ user.role }}</span>
+                </div>
+                <div class="card-body p-4">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <span class="text-muted">Username / ID</span>
+                            <span class="fw-semibold">{{ user.username }}</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <span class="text-muted">Mobile Number</span>
+                            <span class="fw-semibold">+91 {{ user.mobile_number or 'N/A' }}</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <span class="text-muted">Email Address</span>
+                            <span class="fw-semibold">{{ user.email or 'Not provided' }}</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <span class="text-muted">Date of Birth</span>
+                            <span class="fw-semibold">{{ user.date_of_birth or 'Not specified' }}</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <span class="text-muted">Gender</span>
+                            <span class="fw-semibold text-capitalize">{{ user.gender or 'Not specified' }}</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <span class="text-muted">Preferred Language</span>
+                            <span class="fw-semibold">{{ user.preferred_language|upper }}</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <span class="text-muted">Emergency Contact</span>
+                            <span class="fw-semibold">{{ user.emergency_contact or 'None' }}</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <span class="text-muted">Joined On</span>
+                            <span class="fw-semibold">{{ user.created_at.strftime('%d-%b-%Y') if user.created_at else 'N/A' }}</span>
+                        </li>
+                    </ul>
+
+                    <div class="mt-4 text-end">
+                        {% if current_user.is_admin() %}
+                            <a href="{{ url_for('admin.user_management') }}" class="btn btn-outline-secondary btn-sm">&larr; Back to Users</a>
+                        {% else %}
+                            <a href="{{ url_for('passenger.dashboard') }}" class="btn btn-outline-primary btn-sm">&larr; Back to Dashboard</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

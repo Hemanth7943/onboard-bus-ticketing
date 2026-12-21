@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Manage Bus {{ bus.bus_number }} | {{ project_name }}{% endblock %}
+{% block content %}
+<div class="container py-4"><div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3"><div><h1 class="h3 mb-1">Manage bus {{ bus.bus_number }}</h1><p class="text-muted mb-0">Update this demonstration bus and its assigned configured route.</p></div><a class="btn btn-outline-secondary" href="{{ url_for('admin.dashboard') }}">Admin dashboard</a></div>
+<div class="row g-3 mb-3"><div class="col-auto"><a class="btn btn-primary" href="{{ url_for('admin.generate_bus_qr', bus_number=bus.bus_number) }}">Generate / print bus QR</a></div><div class="col-auto"><form method="post" action="{{ url_for('admin.rotate_bus_qr') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="bus_number" value="{{ bus.bus_number }}"><button class="btn btn-outline-danger" type="submit">Rotate QR credential</button></form></div></div>
+<form method="post" class="card shadow-sm"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><div class="card-body"><div class="row g-3">
+<div class="col-sm-6"><label class="form-label" for="bus-number">Bus number</label><input id="bus-number" class="form-control" value="{{ bus.bus_number }}" readonly></div>
+<div class="col-sm-6"><label class="form-label" for="registration">Registration number</label><input id="registration" class="form-control" name="registration_number" maxlength="30" required value="{{ bus.registration_number }}"></div>
+<div class="col-md-6"><label class="form-label" for="model">Bus model</label><input id="model" class="form-control" name="bus_model" maxlength="80" required value="{{ bus.bus_model }}"></div>
+<div class="col-md-6"><label class="form-label" for="depot">Depot</label><input id="depot" class="form-control" name="depot" maxlength="80" required value="{{ bus.depot }}"></div>
+<div class="col-md-6"><label class="form-label" for="route">Assigned route</label><select id="route" class="form-select" name="current_route_id" required>{% for route in routes %}<option value="{{ route.id }}" {% if route.id == bus.current_route_id %}selected{% endif %}>{{ route.route_code }} · {{ route.route_name }}{% if not route.is_active %} (inactive){% endif %}</option>{% endfor %}</select></div>
+<div class="col-md-6"><label class="form-label" for="status">Service status</label><select id="status" class="form-select" name="status" required>{% for state in ['active','in_service','inactive','maintenance'] %}<option value="{{ state }}" {% if bus.status == state %}selected{% endif %}>{{ state|replace('_',' ')|title }}</option>{% endfor %}</select></div>
+<div class="col-sm-6"><label class="form-label" for="seats">Seating capacity</label><input id="seats" type="number" min="1" max="500" class="form-control" name="seating_capacity" required value="{{ bus.seating_capacity }}"></div>
+<div class="col-sm-6"><label class="form-label" for="standing">Standing capacity</label><input id="standing" type="number" min="0" max="500" class="form-control" name="standing_capacity" required value="{{ bus.standing_capacity }}"></div>
+</div></div><div class="card-footer text-end"><button class="btn btn-primary" type="submit">Save bus details</button></div></form>
+<p class="small text-muted mt-3">This is a college prototype. Bus details and routes shown here are demonstration records and do not indicate official BMTC integration or approval.</p></div>
+{% endblock %}
